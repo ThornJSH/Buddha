@@ -18,3 +18,4 @@ li small{display:block;font-size:.91rem}
 .strip{display:block;width:100%;height:auto}
 .screen-reader{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);padding:28px 12px;font-size:.84rem}
+[hidden]{display:none!important}

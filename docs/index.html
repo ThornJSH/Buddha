@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="ko">
 <head>
@@ -6,13 +9,19 @@
   <meta name="description" content="道衍 원작 『붓다, 길이 되다』 세로 스크롤 웹툰">
   <title>붓다, 길이 되다</title>
   <link rel="stylesheet" href="reader.css">
-  <script defer src="episodes.js"></script>
   <script defer src="reader.js"></script>
 </head>
 <body>
   <header class="site-header"><a href="./">붓다, 길이 되다</a></header>
   <main id="content"></main>
-  <noscript><p class="notice">회차를 표시하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <noscript><p class="notice">회차를 읽으려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+  <template id="episode-files">
+  {% for file in site.static_files %}
+    {% if file.extname == '.png' and file.path contains '/episodes/' %}
+      <span data-name="{{ file.name | escape }}" data-url="{{ file.path | relative_url | escape }}"></span>
+    {% endif %}
+  {% endfor %}
+  </template>
   <footer>© 2026 道衍 · 『붓다, 길이 되다』 원작<br>무단 복제·편집·재배포 금지</footer>
 </body>
 </html>
